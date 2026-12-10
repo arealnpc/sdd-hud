@@ -33,7 +33,7 @@
           "source": {
             "type": "git",
             "url": "https://github.com/arealnpc/sdd-hud.git",
-            "commit": "PENDING_COMMIT_SHA",
+            "commit": "53a330f5f95d96b55610dbe374bb640424b34416",
             "path": "bundle"
           },
           "engines": {}
