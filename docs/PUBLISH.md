@@ -12,8 +12,8 @@ DSH 的"插件市场"（Web 端 **Plugins → Discover** 页）**不是一个集
 
 | 环节 | 位置 | 状态 |
 |---|---|---|
-| ① bundle 包 | [`bundle/`](../bundle/) — `package.json`（`dsh.bundle.patch` + `dsh.client`）+ Host `index.js` + Client `client.js` + locale/icon/DETAIL | ✅ 本仓库 |
-| ② 发布源 | Git：`https://github.com/arealnpc/sdd-hud`，包目录 `bundle`，版本条目锁定 commit SHA | ✅ 每次发版 pin 一个 commit |
+| ① bundle 包 | **仓库根目录**（原 `bundle/` 已提升至根）— `package.json`（`dsh.bundle.patch` + `dsh.client`）+ Host `index.js` + Client `client.js` + locale/icon/DETAIL | ✅ 本仓库 |
+| ② 发布源 | Git：`https://github.com/arealnpc/sdd-hud`（仓库根即包），版本条目锁定 commit SHA | ✅ 每次发版 pin 一个 commit |
 | ③ 市场索引 | [`docs/market/index.json`](market/index.json) — format 1，经官方 `dsh-plugin-market-index` 校验器验证 | ✅ GitHub Pages 托管 |
 
 **索引 URL（告诉你的用户加进 Discover）：**
@@ -35,7 +35,7 @@ https://arealnpc.github.io/sdd-hud/market/index.json
 
 ## 维护者发版流程（每次更新）
 
-1. 修改 `bundle/` 内代码，`bundle/package.json` 语义化版本 +1
+1. 修改根目录的 `index.js` / `client.js`，根 `package.json` 语义化版本 +1
 2. 提交并 push（记下 commit SHA）
 3. 编辑 `docs/market/index.json`：在 `versions` 数组**头部**插入新版本条目（版本必须降序 SemVer 排列）：
 
@@ -43,7 +43,7 @@ https://arealnpc.github.io/sdd-hud/market/index.json
 {
   "version": "0.2.0",
   "publishTimestamp": <unix 秒>,
-  "source": { "type": "git", "url": "https://github.com/arealnpc/sdd-hud.git", "commit": "<新 SHA>", "path": "bundle" },
+  "source": { "type": "git", "url": "https://github.com/arealnpc/sdd-hud.git", "commit": "<新 SHA>" },
   "engines": {}
 }
 ```
@@ -56,10 +56,10 @@ https://arealnpc.github.io/sdd-hud/market/index.json
 在 DSH 会话里让 agent 执行：
 
 ```
-plugin_manager action=install_bundle target=/path/to/sdd-hud/bundle
+plugin_manager action=install_bundle target=/path/to/sdd-hud   # 仓库根即包目录
 ```
 
-页面 **Plugins** 出现 "SDD status HUD" 行（中文环境下标题来自 `bundle/locale/zh.json`），新会话里 dock 出现即通过。详情页显示 `bundle/docs/DETAIL.md`，图标为 `bundle/icon.svg`。
+页面 **Plugins** 出现 "SDD status HUD" 行（中文环境下标题来自 `locale/zh.json`），新会话里 dock 出现即通过。详情页显示 `docs/DETAIL.md`，图标为 `icon.svg`。
 
 ## Roadmap（进官方目录）
 
@@ -68,5 +68,17 @@ plugin_manager action=install_bundle target=/path/to/sdd-hud/bundle
 ## 与动态版（src/）的关系
 
 - [`src/host.js`](../src/host.js) + [`src/client.js`](../src/client.js)：**动态会话插件**（agent 在会话里 `cordis_define` + `cordis_run` 加载，含跨会话文件种子 RPC）——适合体验和开发迭代
-- [`bundle/`](../bundle/)：**持久 bundle**（装机后全 profile 生效、重启存活、可上市场）——分发形态
+- **仓库根目录**（`package.json`/`index.js`/`client.js`/`locale/`/`icon.svg`/`docs/DETAIL.md`）：**持久 bundle**（装机后全 profile 生效、重启存活、可上市场）——分发形态
 - 两者数据互通：都读写 `.dsh-sdd-status.json`，`sdd_status_update` 工具语义一致
+
+## 社区目录收录（DSHX — plugin.dshx.dev）
+
+[DSH Plugin Directory](https://plugin.dshx.dev/) 是 DSHX 社区运营的第三方中央目录（收录 2.3 万+ 插件，中英双语，有分类/搜索/星标排序）。**收录无需提交注册**：其爬虫定期扫描公开仓库，满足任一信号即自动收录——
+
+1. 根 `package.json` 声明 `dsh.bundle` / `dsh.plugin` / `dsh.profile` 字段（本仓库根 ✅）
+2. README 给出可运行的 `dsh plugin` 安装命令（本 README ✅）
+3. monorepo 子包按子路径收录（已提升至根，无需）
+
+收录后条目会自动生成 `dsh plugin --profile web add github:arealnpc/sdd-hud` 安装命令、读取 README/manifest 徽章、定期刷新星标与维护状态。想加速收录或人工修正描述，可邮件 [ai@dshx.dev](mailto:ai@dshx.dev)（站点公示的联系渠道）。
+
+用户侧消费 DSHX 目录的方式：直接逛 plugin.dshx.dev 网站复制安装命令，或安装社区插件 `dshmarket`（"装在 DSH 里的插件市场"）在 DSH 设置页内搜索安装全部社区插件。

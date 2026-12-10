@@ -10,7 +10,7 @@
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs/DETAIL.md", "icon.svg"],
   "keywords": ["dsh", "deepseek-harness", "sdd", "spec-driven-development", "progress-tracking", "ai-agents"],
   "license": "Apache-2.0",
   "dsh": {

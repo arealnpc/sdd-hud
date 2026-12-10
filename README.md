@@ -55,19 +55,33 @@ Click the bar to expand full details: per-stage activity checklists, the agent's
 
 ## Install
 
-Two forms, same data (both read/write `.dsh-sdd-status.json` and the same `sdd_status_update` tool):
+Quick install with the `dsh` CLI (then enable the bundle in the **Plugins** page if it is not active yet):
 
-### ① From the plugin market (persistent bundle — recommended)
+```sh
+dsh plugin --profile web add github:arealnpc/sdd-hud
+```
 
-Add this market index URL in **Plugins → Discover**, search `sdd`, install:
+Three forms, same data (all read/write `.dsh-sdd-status.json` and the same `sdd_status_update` tool):
+
+### ① dsh plugin CLI / any DSH Plugin Directory entry (root git install)
+
+```sh
+dsh plugin --profile web add github:arealnpc/sdd-hud
+```
+
+The repository root is the bundle package (`package.json` declares `dsh.bundle.patch`): every session in the profile gets the bar, it survives restarts.
+
+### ② From a plugin market index (Discover tab)
+
+Add this market index URL in **Plugins → Discover** (enable **Custom plugin indexes** under Experimental plugins first), search `sdd`, install:
 
 ```
 https://arealnpc.github.io/sdd-hud/market/index.json
 ```
 
-Installs the `bundle/` package into your profile: every session gets the bar, it survives restarts. Publishing details in [docs/PUBLISH.md](docs/PUBLISH.md).
+Publishing details in [docs/PUBLISH.md](docs/PUBLISH.md).
 
-### ② As a dynamic session plugin (no install)
+### ③ As a dynamic session plugin (no install)
 
 sdd-hud is also a **dynamic Cordis plugin** for a DSH session — no build step, no dependencies. In a DSH conversation, just ask the agent:
 
