@@ -1,0 +1,74 @@
+{
+  "requirement": "用户登录功能",
+  "updatedAt": 1796873119000,
+  "flow": [
+    {
+      "id": "requirements",
+      "name": "需求分析",
+      "status": "completed",
+      "note": "EARS 约束已澄清",
+      "updatedAt": 1796873119000,
+      "activities": [
+        { "id": "clarify", "name": "需求澄清与调研", "status": "completed" },
+        { "id": "spec", "name": "规格文档输出", "status": "completed" }
+      ]
+    },
+    {
+      "id": "design",
+      "name": "技术设计",
+      "status": "active",
+      "note": "分析已完成，正在输出设计文档",
+      "updatedAt": 1796873119000,
+      "activities": [
+        { "id": "explore", "name": "技术方案调研", "status": "completed" },
+        { "id": "doc", "name": "设计文档输出", "status": "in_progress" },
+        { "id": "review", "name": "设计评审", "status": "pending" }
+      ]
+    },
+    {
+      "id": "tasks",
+      "name": "任务规划",
+      "status": "pending",
+      "note": null,
+      "updatedAt": null,
+      "activities": [
+        { "id": "breakdown", "name": "任务拆解", "status": "pending" },
+        { "id": "confirm", "name": "任务清单确认", "status": "pending" }
+      ]
+    },
+    {
+      "id": "implementation",
+      "name": "实现执行",
+      "status": "pending",
+      "note": null,
+      "updatedAt": null,
+      "activities": [
+        { "id": "code", "name": "编码实现", "status": "pending" },
+        { "id": "selfcheck", "name": "代码自查", "status": "pending" }
+      ]
+    },
+    {
+      "id": "verification",
+      "name": "测试验证",
+      "status": "pending",
+      "note": null,
+      "updatedAt": null,
+      "activities": [
+        { "id": "test", "name": "功能测试", "status": "pending" },
+        { "id": "fix", "name": "缺陷修复", "status": "pending" },
+        { "id": "accept", "name": "验收确认", "status": "pending" }
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "交付发布",
+      "status": "pending",
+      "note": null,
+      "updatedAt": null,
+      "activities": [
+        { "id": "wrapup", "name": "文档收尾", "status": "pending" },
+        { "id": "release", "name": "发布交付", "status": "pending" }
+      ]
+    }
+  ]
+}

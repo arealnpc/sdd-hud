@@ -1,0 +1,12 @@
+# sdd-hud runtime state (regenerated per session by the sdd_status_update tool)
+.dsh-sdd-status.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Node (not used today, future-proof)
+node_modules/
