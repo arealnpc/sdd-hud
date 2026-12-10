@@ -82,3 +82,13 @@ plugin_manager action=install_bundle target=/path/to/sdd-hud   # 仓库根即包
 收录后条目会自动生成 `dsh plugin --profile web add github:arealnpc/sdd-hud` 安装命令、读取 README/manifest 徽章、定期刷新星标与维护状态。想加速收录或人工修正描述，可邮件 [ai@dshx.dev](mailto:ai@dshx.dev)（站点公示的联系渠道）。
 
 用户侧消费 DSHX 目录的方式：直接逛 plugin.dshx.dev 网站复制安装命令，或安装社区插件 `dshmarket`（"装在 DSH 里的插件市场"）在 DSH 设置页内搜索安装全部社区插件。
+
+## 第三方商店提交速查（2026-12 增补）
+
+| 商店 | 机制 | 前置条件 | 提交方式 |
+|---|---|---|---|
+| [DSH Plugin Directory](https://plugin.dshx.dev/)（DSHX） | 自动爬取 2.3 万+ | 根 `dsh.bundle` manifest / README 安装命令 | 等爬取，或邮件 ai@dshx.dev |
+| [DSH Plugin Store](https://dshpluginstore.com/) | **人工策展**（83 个，带 review） | `dsh.bundle` manifest + **GitHub 仓库打 `dsh-plugin` topic** + README 安装命令 | [提交表单](https://dshpluginstore.com/submit) 或邮件 contact@dshpluginstore.com |
+| [DSH插件商店](https://dsh.deepseek404.com/)（deepseek404） | GitHub 自动聚合 3.1 万+（未人工审核） | GitHub topics 可发现性 | 无提交入口，等聚合周期 |
+
+**共同前置动作（仓库 owner 在 GitHub 网页操作，git 推不上去）**：仓库页 About 区 → 齿轮 → Topics 添加：`dsh-plugin` `deepseek-harness` `dsh` `sdd` `spec-driven-development`。这一个动作同时服务三个商店的发现机制。
