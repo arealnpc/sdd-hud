@@ -55,16 +55,30 @@ Click the bar to expand full details: per-stage activity checklists, the agent's
 
 ## Install
 
-sdd-hud is a **dynamic Cordis plugin** for a DSH session — no build step, no dependencies. In a DSH conversation, just ask the agent:
+Two forms, same data (both read/write `.dsh-sdd-status.json` and the same `sdd_status_update` tool):
+
+### ① From the plugin market (persistent bundle — recommended)
+
+Add this market index URL in **Plugins → Discover**, search `sdd`, install:
+
+```
+https://arealnpc.github.io/sdd-hud/market/index.json
+```
+
+Installs the `bundle/` package into your profile: every session gets the bar, it survives restarts. Publishing details in [docs/PUBLISH.md](docs/PUBLISH.md).
+
+### ② As a dynamic session plugin (no install)
+
+sdd-hud is also a **dynamic Cordis plugin** for a DSH session — no build step, no dependencies. In a DSH conversation, just ask the agent:
 
 > Load the plugin from https://github.com/arealnpc/sdd-hud : read `src/host.js` and `src/client.js`, define a new plugin via `cordis_define` (prefix `sdd`, code.host = host.js content, code.client = client.js content), then `cordis_run` it. I'll approve it in the UI.
 
-The agent has the full instructions in this README; the standard flow is:
+The standard flow:
 
 1. **Define & run** — the agent calls `cordis_define` + `cordis_run`; you approve the run in the UI (single check mark authorizes the current version).
 2. **The bar appears** above the composer, showing the 6-stage pipeline.
 3. **Work as usual** — the agent reports progress through `sdd_status_update` as it completes stages; ambient info (todos, running state, last tool call) syncs automatically.
-4. **Come back tomorrow** — a new session picks up the persisted `.dsh-sdd-status.json` plus a scan of your workspace's SDD artifacts.
+4. **Come back tomorrow** — a new session picks up the persisted `.dsh-sdd-status.json` plus a scan of your workspace's SDD artifacts (dynamic form only).
 
 > Note: dynamic plugins live for the current DSH process. Re-activate per session (one sentence to the agent); the persisted status file keeps project state across sessions.
 

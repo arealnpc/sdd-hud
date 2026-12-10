@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "SDD 流程状态条",
+    "description": "在输入框上方常驻一条 SDD 流程进度条（需求分析→技术设计→任务规划→实现执行→测试验证→交付发布）。Agent 通过 sdd_status_update 工具汇报阶段推进，进度条经 DSH 会话投影实时刷新，并同步显示当前任务清单、Agent 运行状态与最近动作。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "SDD status HUD",
+    "description": "A thin live status bar above the composer tracks the mainstream SDD pipeline (requirements, design, tasks, implementation, verification, delivery). The agent reports stage transitions through the sdd_status_update tool, and the bar syncs in real time through DSH session projections — current todos, agent running state, and last tool activity included.",
+    "detail": "docs/DETAIL.md"
+  }
+}

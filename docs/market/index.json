@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "title": { "en": "arealnpc's DSH plugins", "zh": "arealnpc 的 DSH 插件索引" },
+  "description": {
+    "en": "Installable DeepSeek Harness plugin bundles by arealnpc. Add this index URL in the Discover tab of the Plugins page to search and install.",
+    "zh": "arealnpc 的可安装 DeepSeek Harness 插件。在插件页 Discover 标签中添加本索引 URL 即可搜索并安装。"
+  },
+  "metadata": {
+    "categories": {},
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "sdd-hud",
+      "title": { "en": "SDD status HUD", "zh": "SDD 流程状态条" },
+      "description": {
+        "en": "A thin live status bar above the composer tracks the mainstream SDD pipeline (requirements → design → tasks → implementation → verification → delivery). The agent reports stage transitions through the sdd_status_update tool; the bar syncs in real time through DSH session projections, showing current todos, agent running state, and last tool activity.",
+        "zh": "在输入框上方常驻一条 SDD 流程进度条（需求分析→技术设计→任务规划→实现执行→测试验证→交付发布）。Agent 通过 sdd_status_update 工具汇报阶段推进，进度条经 DSH 会话投影实时刷新，并同步显示当前任务清单、Agent 运行状态与最近动作。"
+      },
+      "icon": "icon.svg",
+      "author": "arealnpc",
+      "homepage": "https://arealnpc.github.io/sdd-hud/",
+      "repository": { "url": "https://github.com/arealnpc/sdd-hud", "directory": "bundle" },
+      "metadata": {
+        "keywords": ["sdd", "spec-driven-development", "dsh", "deepseek-harness", "progress-tracking", "ai-agents"],
+        "labels": []
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796874634,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/arealnpc/sdd-hud.git",
+            "commit": "PENDING_COMMIT_SHA",
+            "path": "bundle"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}
