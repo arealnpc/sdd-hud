@@ -4,6 +4,8 @@
 >
 > （不用开口问，一眼看到 Agent 做到了哪一步。）
 
+🌐 **Homepage / 在线演示**: <https://arealnpc.github.io/sdd-hud/>
+
 A live heads-up display for Spec-Driven Development on [DeepSeek Harness](https://github.com/deepseek-ai) (DSH): one thin bar docked above the composer tracks the mainstream SDD pipeline — **requirements → design → tasks → implementation → verification → delivery** — and stays in sync with what the agent is *actually doing*, in real time.
 
 ```
